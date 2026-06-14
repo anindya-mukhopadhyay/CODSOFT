@@ -3,56 +3,148 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Landing Page | CODSOFT Task 2</title>
+    <title>Anindya Mukhopadhyay - Portfolio</title>
     <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+    </style>
 </head>
 <body>
-    <div class="hero-section">
-        <header>
-            <div class="logo">
-                <h1>Online Portfolio</h1>
-                <p>Just another My Blog site</p>
-            </div>
-            <nav>
-                <ul>
-                    <li><a href="#" class="active">HOME</a></li>
-                    <li><a href="#">ABOUT ME</a></li>
-                    <li><a href="#">SERVICES</a></li>
-                    <li><a href="#">SKILL</a></li>
-                    <li><a href="#">TESTIMONIAL</a></li>
-                    <li><a href="#">EXPERIENCE</a></li>
-                    <li><a href="#">WORKS</a></li>
-                    <li><a href="#">BLOG</a></li>
-                    <li><a href="#">CONTACT US</a></li>
-                </ul>
-            </nav>
-        </header>
-        
-        <div class="hero-content">
-            <div class="text-content">
-                <h2>ANINDYA MUKHOPADHYAY</h2>
-                <p>Hi, I am a Professional Developer and Tech Enthusiast. I have extensive experience in building dynamic applications, I'd like...</p>
-                <a href="#" class="btn-primary">Hire Me</a>
-            </div>
+    <header class="header">
+        <div class="logo">
+            <h1>Anindya Mukhopadhyay</h1>
+            <p>App & Web Developer | 10x Hackathon Winner</p>
         </div>
-    </div>
+        <nav class="nav">
+            <ul>
+                <li><a href="#home">HOME</a></li>
+                <li><a href="#about">ABOUT ME</a></li>
+                <li><a href="#skills">SKILLS</a></li>
+                <li><a href="#experience">EXPERIENCE</a></li>
+                <li><a href="#works">PROJECTS</a></li>
+                <li><a href="#contact">CONTACT</a></li>
+            </ul>
+        </nav>
+    </header>
 
-    <div class="about-section">
-        <div class="image-wrapper">
-            <!-- Using a generic placeholder or asking user to add it -->
-            <div class="profile-placeholder">
-                <img src="assets/profile-landing.jpg" alt="Profile" class="profile-img">
-                <p class="img-note">Place 'profile-landing.jpg' in assets folder</p>
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h2>ANINDYA MUKHOPADHYAY</h2>
+            <p>I'm a passionate App & Web Developer and 10× Hackathon Winner who turns creative ideas into impactful digital experiences. With the power of AI, I work 5× faster, combining Swift, React, Firebase, and 3D Web.</p>
+            <a href="#contact" class="btn btn-primary" style="text-decoration:none; display:inline-block;">Hire Me</a>
+        </div>
+        <div class="hero-image">
+            <img src="profile.jpg" alt="Anindya">
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <div class="about-image">
+            <img src="profile.jpg" alt="Anindya">
+        </div>
+        <div class="about-content">
+            <h2>ABOUT ME</h2>
+            <div class="underline"></div>
+            <h3>App & Web Developer turning challenges into innovation.</h3>
+            <p>Coming from a small village, I’ve learned to turn challenges into innovation. I blend expertise with industry know-how to build tech that inspires, educates, and empowers.</p>
+            
+            <h3 style="margin-top: 20px;">Education</h3>
+            <ul>
+                <li><strong>B.Tech Information Technology</strong> (2023–2027)<br>Techno International Newtown</li>
+                <li><strong>B.Sc Data Science (Online)</strong><br>IIT Madras</li>
+                <li><strong>Higher Secondary Education</strong> (2020-2022)<br>WBCHSE</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="skills" class="section">
+        <h2>SKILLS & LANGUAGES</h2>
+        <div class="underline"></div>
+        <div class="skills-grid">
+            <div class="skills-col">
+                <h3>Technical Skills</h3>
+                <ul>
+                    <li>C/JAVA/PYTHON</li>
+                    <li>JavaScript, Node, Next.js, React / 3js</li>
+                    <li>JAVA/OOP</li>
+                    <li>MySQL/MongoDB/Firebase</li>
+                    <li>Git, GitHub</li>
+                    <li>iOS Developer</li>
+                    <li>3D / Game Dev</li>
+                    <li>Adobe Photoshop, Premiere Pro</li>
+                </ul>
+            </div>
+            <div class="skills-col">
+                <h3>Accomplishments</h3>
+                <ul>
+                    <li>10× Hackathon Winner (25+ attended)</li>
+                    <li>Founder of "Project Builder"</li>
+                    <li>Developed multiple AI & 3D projects</li>
+                    <li>Recognized for leadership & creativity</li>
+                </ul>
             </div>
         </div>
-        <div class="about-text">
-            <h2>ABOUT ME</h2>
-            <div class="divider"></div>
-            <h3>I Am Developer blends expertise with industry know-how to guide your next property development.</h3>
-            <p>Software Developers use software development languages and tools to write, edit, maintain, and test computer software. Software Developers follow the software development lifecycle (SDLC) to plan, design, build, test, and deploy software applications. ranging from websites and mobile applications to web applications and video games. In addition to creating new software, Software Developers improve and maintain the working order of existing software.</p>
-            <a href="#" class="btn-secondary">DOWNLOAD RESUME</a>
+    </section>
+
+    <section id="experience" class="section bg-light">
+        <h2>PROFESSIONAL EXPERIENCE</h2>
+        <div class="underline"></div>
+        <div class="timeline">
+            <div class="timeline-item">
+                <h3>Prompt Engineering Intern</h3>
+                <p><strong>Future Interns</strong> (May 2026 – Jun 2026)</p>
+                <p>Designed and refined AI prompts to enhance content generation, automation workflows, and response accuracy across project-based tasks.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Web Development Intern</h3>
+                <p><strong>H&P Projects</strong> (3 Months)</p>
+                <p>Developed responsive web applications and reusable UI components using React and Tailwind CSS; integrated APIs, optimized performance.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Creative Team Head</h3>
+                <p><strong>Nallamala House, IIT Madras</strong> (2023–2025)</p>
+                <p>Directed the creative and media team, leading UI/UX design, motion graphics, and branding projects using Photoshop, Premiere Pro, and Blender.</p>
+            </div>
+            <div class="timeline-item">
+                <h3>Campus Ambassador</h3>
+                <p><strong>Kshitij, IIT Kharagpur</strong> (2022–2023, 2025–2026)</p>
+                <p>Represented IIT Kharagpur’s annual techno-management fest Kshitij, organizing campus-level events, workshops, and tech outreach programs.</p>
+            </div>
         </div>
-    </div>
+    </section>
+
+    <section id="works" class="section">
+        <h2>PROJECTS</h2>
+        <div class="underline"></div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>PulsePay</h3>
+                <p>Real-Time Streaming Payment App. SwiftUI, iOS, Node.js, Express, MongoDB, Superfluid, REST APIs. Designed and developed a mobile-first streaming payment application enabling per-second billing.</p>
+            </div>
+            <div class="project-card">
+                <h3>LifeFlow</h3>
+                <p>Smart Blood Donation App. Built a cross-platform system for real-time donor–hospital matching, cab integration, and live tracking using Firebase.</p>
+            </div>
+            <div class="project-card">
+                <h3>3D Garden</h3>
+                <p>AR/VR Educational Platform. Developed an immersive 3D learning environment for exploring plants and ecosystems using Blender-modeled assets, AR/VR interactivity, and React-based 3D rendering.</p>
+            </div>
+            <div class="project-card">
+                <h3>Smart Tourist Safety</h3>
+                <p>Developed a secure, AI-powered platform for real-time tourist monitoring, blockchain-based digital ID verification, geo-fencing alerts.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section bg-dark text-white">
+        <h2>CONTACT ME</h2>
+        <div class="underline"></div>
+        <p>Email: youanindya1@gmail.com</p>
+        <p>Phone: +91-9083206460</p>
+        <p>Location: Kolkata, West Bengal</p>
+        <p>LinkedIn: <a href="https://linkedin.com/in/anindya-mukhopadhy" style="color:#3b82f6;">anindya-mukhopadhy</a></p>
+        <p>GitHub: <a href="https://github.com/anindya-mukhopadhyay" style="color:#3b82f6;">anindya-mukhopadhyay</a></p>
+    </section>
 </body>
 </html>

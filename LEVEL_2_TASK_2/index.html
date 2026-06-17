@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuizCraft | Online Quiz Maker</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Floating SVG Background Decorations -->
+    <div class="decorations-container">
+        <!-- Plant (Top-Left) -->
+        <svg class="decor-plant" viewBox="0 0 100 120" aria-hidden="true">
+            <path d="M50 70 L50 110" stroke="#ff7a00" stroke-width="4"/>
+            <!-- Pot -->
+            <path d="M35 80 L65 80 L60 110 L40 110 Z" fill="#ff9800" stroke="#e65100" stroke-width="2"/>
+            <rect x="30" y="75" width="40" height="7" rx="2" fill="#ffb74d" stroke="#e65100" stroke-width="2"/>
+            <!-- Leaves -->
+            <path d="M50 75 Q25 60 20 40 Q35 45 50 75" fill="#00c853" stroke="#1b5e20" stroke-width="1.5"/>
+            <path d="M50 75 Q75 60 80 40 Q65 45 50 75" fill="#00e676" stroke="#1b5e20" stroke-width="1.5"/>
+            <path d="M50 60 Q30 35 40 20 Q50 35 50 60" fill="#00c853" stroke="#1b5e20" stroke-width="1.5"/>
+            <path d="M50 60 Q70 35 60 20 Q50 35 50 60" fill="#00e676" stroke="#1b5e20" stroke-width="1.5"/>
+            <path d="M50 45 Q50 15 50 5 Q55 20 50 45" fill="#b9f6ca" stroke="#1b5e20" stroke-width="1"/>
+        </svg>
+
+        <!-- Orange Running Shoe (Bottom-Left) -->
+        <svg class="decor-shoe" viewBox="0 0 120 80" aria-hidden="true">
+            <!-- Sole -->
+            <path d="M10 65 Q60 72 110 65 L110 58 Q60 62 10 58 Z" fill="#00e5ff" stroke="#00b0ff" stroke-width="1.5"/>
+            <!-- Main Shoe body -->
+            <path d="M15 58 Q30 35 50 30 Q70 30 85 45 Q95 42 105 52 L110 58 Z" fill="#ff6d00" stroke="#d50000" stroke-width="2"/>
+            <!-- Details -->
+            <path d="M50 30 Q65 42 75 58" stroke="#1a237e" stroke-width="4" fill="none"/>
+            <path d="M60 30 Q72 40 82 58" stroke="#ffffff" stroke-width="3" fill="none"/>
+            <!-- Laces -->
+            <path d="M40 33 L48 25 M45 36 L53 28 M50 39 L58 31" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+
+        <!-- Orange Slice (Top-Right) -->
+        <svg class="decor-orange" viewBox="0 0 80 80" aria-hidden="true">
+            <circle cx="40" cy="40" r="35" fill="#ff9100" stroke="#e65100" stroke-width="3"/>
+            <circle cx="40" cy="40" r="31" fill="#ffe082"/>
+            <!-- Segments -->
+            <path d="M40 40 L40 10 A30 30 0 0 1 61 18 Z" fill="#ffab40"/>
+            <path d="M40 40 L61 18 A30 30 0 0 1 70 40 Z" fill="#ff9100"/>
+            <path d="M40 40 L70 40 A30 30 0 0 1 61 62 Z" fill="#ffab40"/>
+            <path d="M40 40 L61 62 A30 30 0 0 1 40 70 Z" fill="#ff9100"/>
+            <path d="M40 40 L40 70 A30 30 0 0 1 19 62 Z" fill="#ffab40"/>
+            <path d="M40 40 L19 62 A30 30 0 0 1 10 40 Z" fill="#ff9100"/>
+            <path d="M40 40 L10 40 A30 30 0 0 1 19 18 Z" fill="#ffab40"/>
+            <path d="M40 40 L19 18 A30 30 0 0 1 40 10 Z" fill="#ff9100"/>
+            <!-- Center hub -->
+            <circle cx="40" cy="40" r="4" fill="#ffffff"/>
+        </svg>
+
+        <!-- Banana (Right) -->
+        <svg class="decor-banana" viewBox="0 0 80 120" aria-hidden="true">
+            <!-- Banana Body -->
+            <path d="M60 15 Q25 35 15 70 Q10 95 30 110 Q12 90 25 65 Q38 40 70 25 Z" fill="#ffd600" stroke="#ffab00" stroke-width="2"/>
+            <!-- Stem -->
+            <path d="M60 15 Q65 10 70 8 L72 13 Q67 15 60 15" fill="#4e342e" stroke="#3e2723" stroke-width="1"/>
+            <!-- Tip -->
+            <path d="M30 110 Q28 113 26 115 L22 110 Q26 108 30 110" fill="#4e342e" stroke="#3e2723" stroke-width="1"/>
+        </svg>
+
+        <!-- Bicycle (Bottom-Right) -->
+        <svg class="decor-bicycle" viewBox="0 0 140 100" aria-hidden="true">
+            <!-- Wheels -->
+            <circle cx="30" cy="70" r="22" fill="none" stroke="#263238" stroke-width="4"/>
+            <circle cx="30" cy="70" r="18" fill="none" stroke="#ff9100" stroke-width="2"/>
+            <circle cx="110" cy="70" r="22" fill="none" stroke="#263238" stroke-width="4"/>
+            <circle cx="110" cy="70" r="18" fill="none" stroke="#ff9100" stroke-width="2"/>
+            <!-- Spokes -->
+            <path d="M30 48 L30 92 M8 70 L52 70" stroke="#ff9100" stroke-width="1"/>
+            <path d="M110 48 L110 92 M88 70 L132 70" stroke="#ff9100" stroke-width="1"/>
+            <!-- Frame -->
+            <path d="M30 70 L60 70 L80 40 L30 70 M60 70 L52 35 M80 40 L110 70 M52 35 L88 35" stroke="#00e5ff" stroke-width="4" stroke-linecap="round" fill="none"/>
+            <!-- Seat & Handlebar -->
+            <path d="M45 35 L60 35" stroke="#37474f" stroke-width="3" stroke-linecap="round"/>
+            <path d="M88 35 L88 25 Q88 20 95 20" stroke="#37474f" stroke-width="3" stroke-linecap="round" fill="none"/>
+        </svg>
+
+        <!-- Lotus (Bottom-Center) -->
+        <svg class="decor-lotus" viewBox="0 0 100 80" aria-hidden="true">
+            <!-- Lily Pad -->
+            <ellipse cx="50" cy="68" rx="42" ry="8" fill="#00a152" stroke="#004d40" stroke-width="1.5"/>
+            <path d="M50 68 L80 65" stroke="#004d40" stroke-width="1" fill="none"/>
+            <!-- Lotus Flower -->
+            <path d="M50 65 Q30 50 20 35 Q40 45 50 65" fill="#ff4081" stroke="#c2185b" stroke-width="1"/>
+            <path d="M50 65 Q70 50 80 35 Q60 45 50 65" fill="#ff4081" stroke="#c2185b" stroke-width="1"/>
+            <path d="M50 65 Q35 40 40 20 Q50 40 50 65" fill="#f50057" stroke="#c2185b" stroke-width="1"/>
+            <path d="M50 65 Q65 40 60 20 Q50 40 50 65" fill="#f50057" stroke="#c2185b" stroke-width="1"/>
+            <path d="M50 65 Q50 30 50 10 Q53 25 50 65" fill="#ff80ab" stroke="#c2185b" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <!-- Application Container -->
+    <div class="app-container">
+        
+        <!-- ================= AUTH SCREEN ================= -->
+        <section id="auth-screen" class="screen active">
+            <div class="brand">
+                <span class="brand-logo">💡</span>
+                <h1>QuizCraft</h1>
+                <p>Learn, Test, and Challenge Yourself</p>
+            </div>
+            
+            <div class="auth-card">
+                <div class="auth-tabs">
+                    <button id="tab-login" class="auth-tab active" onclick="switchAuthTab('login')">Login</button>
+                    <button id="tab-register" class="auth-tab" onclick="switchAuthTab('register')">Register</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form id="login-form" onsubmit="handleLogin(event)" novalidate>
+                    <div class="form-group">
+                        <label for="login-email">Email Address</label>
+                        <span id="login-email-hint" class="hint">Format: you@example.com</span>
+                        <input type="email" id="login-email" required autocomplete="username" aria-describedby="login-email-hint">
+                        <div class="error-msg">❌ Please enter a valid email address.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <div class="password-wrapper">
+                            <input type="password" id="login-password" required autocomplete="current-password">
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('login-password')">👁️</button>
+                        </div>
+                        <div class="error-msg">❌ Password is required.</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="register-form" class="hidden" onsubmit="handleRegister(event)" novalidate>
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required autocomplete="name" minlength="2">
+                        <div class="error-msg">❌ Name must be at least 2 characters.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email Address</label>
+                        <span id="register-email-hint" class="hint">Format: you@example.com</span>
+                        <input type="email" id="register-email" required autocomplete="username" aria-describedby="register-email-hint">
+                        <div class="error-msg">❌ Please enter a valid email address.</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <ul id="register-password-rules" class="rules-list">
+                            <li>At least 6 characters</li>
+                        </ul>
+                        <div class="password-wrapper">
+                            <input type="password" id="register-password" required autocomplete="new-password" minlength="6" aria-describedby="register-password-rules">
+                            <button type="button" class="toggle-password-btn" onclick="togglePasswordVisibility('register-password')">👁️</button>
+                        </div>
+                        <div class="error-msg">❌ Password must be at least 6 characters.</div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ================= DASHBOARD SCREEN ================= -->
+        <section id="dashboard-screen" class="screen hidden">
+            <header class="main-header">
+                <div class="user-greeting">
+                    <span class="user-avatar">👤</span>
+                    <div>
+                        <h2>Hello, <span id="user-display-name">Learner</span>!</h2>
+                        <p>Welcome to your QuizCraft dashboard</p>
+                    </div>
+                </div>
+                <button class="btn btn-outline" onclick="handleLogout()">Logout</button>
+            </header>
+            
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <span class="stat-icon">🏁</span>
+                    <div class="stat-info">
+                        <h3>Quizzes Taken</h3>
+                        <p id="stats-taken">0</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">📈</span>
+                    <div class="stat-info">
+                        <h3>Avg. Score</h3>
+                        <p id="stats-score">0%</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-icon">✍️</span>
+                    <div class="stat-info">
+                        <h3>Quizzes Created</h3>
+                        <p id="stats-created">0</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="dashboard-actions">
+                <button class="action-card" onclick="navigateTo('browse')">
+                    <span class="action-emoji">🔍</span>
+                    <h3>Take a Quiz</h3>
+                    <p>Browse available topics and challenge yourself.</p>
+                </button>
+                <button class="action-card" onclick="navigateTo('create')">
+                    <span class="action-emoji">➕</span>
+                    <h3>Create a Quiz</h3>
+                    <p>Build your own custom quiz with custom questions.</p>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= BROWSE SCREEN ================= -->
+        <section id="browse-screen" class="screen hidden">
+            <header class="screen-header">
+                <button class="btn-back" onclick="navigateTo('dashboard')">← Dashboard</button>
+                <h2>Available Quizzes</h2>
+            </header>
+            
+            <div class="search-bar-container">
+                <input type="text" id="quiz-search" placeholder="Search quizzes by title or category..." oninput="filterQuizzes()">
+            </div>
+            
+            <div class="quiz-grid" id="browse-quiz-grid">
+                <!-- Quizzes will be injected here by JavaScript -->
+            </div>
+        </section>
+
+        <!-- ================= CREATE SCREEN ================= -->
+        <section id="create-screen" class="screen hidden">
+            <header class="screen-header">
+                <button class="btn-back" onclick="navigateTo('dashboard')">← Dashboard</button>
+                <h2>Create a Custom Quiz</h2>
+            </header>
+            
+            <form id="create-quiz-form" onsubmit="handleCreateQuiz(event)" novalidate>
+                <div class="quiz-metadata-card">
+                    <div class="form-group">
+                        <label for="quiz-title">Quiz Title</label>
+                        <input type="text" id="quiz-title" required minlength="4" placeholder="e.g. Space Exploration Trivia">
+                        <div class="error-msg">❌ Title must be at least 4 characters.</div>
+                    </div>
+                    
+                    <div class="form-group-row">
+                        <div class="form-group">
+                            <label for="quiz-category">Category</label>
+                            <input type="text" id="quiz-category" required placeholder="e.g. Science, Health, General">
+                            <div class="error-msg">❌ Category is required.</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="quiz-difficulty">Difficulty</label>
+                            <select id="quiz-difficulty">
+                                <option value="Easy">Easy</option>
+                                <option value="Medium" selected>Medium</option>
+                                <option value="Hard">Hard</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="quiz-description">Description</label>
+                        <textarea id="quiz-description" required minlength="10" placeholder="Briefly describe what this quiz is about..." rows="2"></textarea>
+                        <div class="error-msg">❌ Description must be at least 10 characters.</div>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Questions</h3>
+                    <div id="create-questions-container">
+                        <!-- Question blocks will be injected here -->
+                    </div>
+                    <button type="button" class="btn btn-outline btn-block" onclick="addQuestionBlock()">+ Add Question</button>
+                </div>
+                
+                <div class="submit-actions">
+                    <button type="submit" class="btn btn-primary btn-block">Save and Create Quiz</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- ================= TAKE SCREEN ================= -->
+        <section id="take-screen" class="screen hidden">
+            <div class="quiz-box">
+                <div class="progress-bar-container">
+                    <div class="progress-bar" id="quiz-progress-bar"></div>
+                </div>
+                <div class="quiz-header">
+                    <span class="question-number" id="quiz-question-number">Question --/--</span>
+                </div>
+                <h2 class="question-text" id="quiz-question-text">LOADING QUESTION...</h2>
+                <div class="options-container" id="quiz-options-container">
+                    <!-- Option buttons will be injected here -->
+                </div>
+                <div class="quiz-footer">
+                    <button id="quiz-next-btn" class="btn btn-primary btn-block" onclick="handleNextQuestion()" disabled>Select an option</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= RESULTS SCREEN ================= -->
+        <section id="results-screen" class="screen hidden">
+            <div class="results-card">
+                <h2>Quiz Completed!</h2>
+                <div class="underline"></div>
+                
+                <!-- Score Ring -->
+                <div class="score-container">
+                    <div class="score-ring">
+                        <span id="results-score-percent">0%</span>
+                    </div>
+                    <p id="results-score-raw">You scored 0 out of 0</p>
+                </div>
+                
+                <div class="results-message" id="results-feedback-message">
+                    Great job!
+                </div>
+                
+                <div class="results-details">
+                    <h3>Review Answers</h3>
+                    <div id="results-breakdown-container">
+                        <!-- Detailed question feedback will be injected here -->
+                    </div>
+                </div>
+                
+                <div class="results-actions">
+                    <button class="btn btn-primary" onclick="retakeCurrentQuiz()">Retake Quiz</button>
+                    <button class="btn btn-outline" onclick="navigateTo('browse')">Browse Other Quizzes</button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+    
+    <script src="app.js"></script>
+</body>
+</html>
